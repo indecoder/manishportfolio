@@ -179,27 +179,29 @@ const AWARDS = [
 export default function AboutPage() {
   return (
     <>
-      <header className="relative overflow-hidden pb-8 pt-14 sm:pt-16">
+      <header className="relative pb-8 pt-12 sm:pt-16">
         <Container wide className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-          <Image
-            src={site.author.avatar}
-            alt={site.author.name}
-            width={96}
-            height={96}
-            priority
-            className="rounded-2xl border border-line object-cover shadow-lg shadow-accent/10"
-          />
+          <div className="glass w-fit rounded-[1.75rem] p-2">
+            <Image
+              src={site.author.avatar}
+              alt={site.author.name}
+              width={96}
+              height={96}
+              priority
+              className="rounded-[1.3rem] object-cover"
+            />
+          </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <p className="glass-subtle inline-flex rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
               About
             </p>
-            <h1 className="mt-2 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.05em] text-fg sm:text-5xl">
               About {site.author.name}
             </h1>
-            <p className="mt-2 text-base text-muted-fg">
+            <p className="mt-3 text-base text-muted-fg">
               {site.author.role} · {site.author.location}
             </p>
-            <div className="mt-3">
+            <div className="mt-4">
               <SocialLinks links={site.socialLinks} />
             </div>
           </div>
@@ -211,7 +213,7 @@ export default function AboutPage() {
         <h2 id="bio" className="sr-only">
           Biography
         </h2>
-        <div className="space-y-4 border-l-2 border-accent/30 pl-5">
+        <div className="glass-subtle space-y-4 rounded-[1.5rem] p-6">
           {BIO.map((paragraph) => (
             <p key={paragraph} className="text-base leading-7 text-muted-fg">
               {paragraph}
@@ -231,7 +233,7 @@ export default function AboutPage() {
           {SERVICES.map((service) => (
             <div
               key={service.title}
-              className="rounded-2xl border border-line bg-card/85 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/[0.07]"
+              className="glass glass-hover rounded-[1.5rem] p-6"
             >
               <h3 className="text-sm font-semibold">{service.title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-fg">
@@ -249,11 +251,11 @@ export default function AboutPage() {
         >
           Experience
         </h2>
-        <ol className="space-y-4">
+        <ol className="glass space-y-6 rounded-[1.75rem] p-5 sm:p-7">
           {EXPERIENCE.map((job) => (
             <li
               key={`${job.company}-${job.period}`}
-              className="rounded-2xl border border-line bg-card p-5"
+              className="border-b border-white/12 pb-6 last:border-b-0 last:pb-0"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-semibold">
@@ -302,7 +304,7 @@ export default function AboutPage() {
           {SKILLS.map((group) => (
             <div
               key={group.group}
-              className="rounded-2xl border border-line bg-card p-5"
+              className="glass-subtle rounded-[1.5rem] p-5"
             >
               <dt className="font-mono text-xs uppercase tracking-wide text-muted-fg">
                 {group.group}
@@ -323,7 +325,7 @@ export default function AboutPage() {
           Certifications & education
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-card p-5">
+          <div className="glass-subtle rounded-[1.5rem] p-6">
             <h3 className="font-mono text-xs uppercase tracking-wide text-muted-fg">
               Certifications
             </h3>
@@ -338,7 +340,7 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-line bg-card p-5">
+          <div className="glass-subtle rounded-[1.5rem] p-6">
             <h3 className="font-mono text-xs uppercase tracking-wide text-muted-fg">
               Education
             </h3>
@@ -370,7 +372,7 @@ export default function AboutPage() {
           {AWARDS.map((award) => (
             <li
               key={award.name}
-              className="rounded-2xl border border-line bg-card p-4"
+              className="glass-subtle rounded-[1.5rem] p-5"
             >
               <p className="text-sm font-semibold">{award.name}</p>
               <p className="mt-1 text-sm text-muted-fg">{award.note}</p>
@@ -385,7 +387,7 @@ export default function AboutPage() {
         <a
           href={site.author.resume}
           download
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-colors hover:bg-accent/90"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-button px-5 py-2.5 text-sm font-medium text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] transition-[background-color,box-shadow] hover:bg-[#147de5]"
         >
           Download résumé
         </a>

@@ -34,11 +34,11 @@ export const motion = {
   /** Spec: fade + slide up with `power3.out`. */
   ease: "power3.out",
   /** Seconds for a full reveal. */
-  duration: 0.8,
-  /** Pixels each element travels on entry (`y: 30 -> 0`). */
-  distance: 30,
-  /** Seconds between siblings — project/post cards stagger by this. */
-  stagger: 0.1,
+  duration: 0.65,
+  /** Pixels each element travels on entry (`y: 20 -> 0`). */
+  distance: 20,
+  /** Seconds between siblings — enough separation without feeling slow. */
+  stagger: 0.08,
   /** Where a section starts animating, relative to the viewport. */
   start: "top 85%",
 } as const;

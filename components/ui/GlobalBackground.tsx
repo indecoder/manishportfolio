@@ -17,12 +17,11 @@ import { gsap, registerMotion } from "@/lib/motion";
  * continuous from the top of the page to the bottom of the footer. (The
  * per-section orb component was deleted once this became the only background.)
  *
- * Structure (three nested layers, each animating a different property so they
- * compose instead of overwriting each other):
+ * Structure (a static mesh plus two nested motion layers):
  *
- *   .global-bg              fixed viewport-sized canvas + base mesh gradient
- *     .global-bg-parallax   GSAP scrub `yPercent`  <- scroll parallax
- *       .global-bg-blob--*  CSS keyframe drift     <- endless ambient motion
+ *   .global-bg              fixed viewport-sized canvas + static mesh
+ *     .global-bg-parallax   GSAP scrub `yPercent`  <- desktop scroll parallax
+ *       .global-bg-blob--*  CSS keyframe drift     <- ambient transform motion
  *
  * Keeping the scroll transform on the wrapper and the keyframes on the blobs
  * matters: both write `transform`, so putting them on the same element would
@@ -55,7 +54,7 @@ export function GlobalBackground() {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         // Scrubbed against the whole document: the wash drifts a few percent
         // of the viewport height from the top of the page to the bottom, which
         // is enough depth to feel layered without ever distracting.

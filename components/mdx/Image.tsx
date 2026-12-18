@@ -41,7 +41,7 @@ export function MdxImage({
         height={height ? Number(height) : undefined}
         loading="lazy"
         decoding="async"
-        className="mx-auto h-auto w-full rounded-xl border border-line"
+        className="mx-auto h-auto w-full rounded-2xl border border-white/60 shadow-sm"
       />
       {caption && (
         <figcaption className="mt-2 text-center text-sm text-muted-fg">

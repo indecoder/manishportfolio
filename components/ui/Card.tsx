@@ -23,9 +23,8 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "glass relative rounded-2xl p-6",
-        hoverable &&
-          "transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:bg-white/85 hover:border-gray-300 hover:shadow-xl hover:shadow-gray-900/[0.08]",
+        "glass relative rounded-[1.75rem] p-6",
+        hoverable && "glass-hover",
         className,
       )}
     >

@@ -16,31 +16,33 @@ export function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
   if (projects.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-32">
-
+    <section className="relative py-16 sm:py-20 lg:py-24">
       <RevealGroup className="relative">
-        <div data-reveal className="flex items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Selected projects
-          </h2>
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              Selected work
+            </p>
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] text-fg sm:text-4xl">
+              Projects with purpose.
+            </h2>
+          </div>
           <Link
             href="/projects"
-            className="group shrink-0 text-sm font-medium text-gray-600 transition-colors hover:text-blue-600"
+            className="glass-subtle group inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium text-muted-fg transition-[background-color,color] hover:bg-white/8 hover:text-accent"
           >
-            See all projects{" "}
-            <span
-              aria-hidden
-              className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-            >
-              →
-            </span>
+            See all projects <span aria-hidden className="ml-2 inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {projects.map((project) => (
-            <div key={project.slug} data-reveal className="h-full">
-              <ProjectCard project={project} />
+        <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+          {projects.map((project, index) => (
+            <div
+              key={project.slug}
+              data-reveal
+              className={index === 0 ? "h-full md:col-span-2 lg:col-span-7 lg:row-span-2" : "h-full lg:col-span-5"}
+            >
+              <ProjectCard project={project} emphasis={index === 0} />
             </div>
           ))}
         </div>

@@ -19,7 +19,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <main>
+    <>
       {/* Hero brings its own Container, so it sits outside the page wrapper -
           nesting containers would double the horizontal padding. */}
       <Hero />
@@ -36,6 +36,6 @@ export default async function HomePage() {
           __html: jsonLdToString(blogCollectionJsonLd(posts, "Latest writing", "/")),
         }}
       />
-    </main>
+    </>
   );
 }

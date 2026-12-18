@@ -25,37 +25,37 @@ export function ContactCTA() {
   }
 
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-32">
-
+    <section className="relative py-16 sm:py-20 lg:py-24">
       <RevealGroup className="relative">
-        <div
-          data-reveal
-          className="glass overflow-hidden rounded-3xl bg-blue-50/40 p-8 sm:p-12"
-        >
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
-              <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                Let&apos;s talk
-              </h2>
-              <p className="mt-3 text-base leading-7 text-gray-600">
-                Open to interesting work, collaborations and speaking
-                opportunities. The fastest way to reach me is email — I usually
-                reply within a couple of days.
+        <div data-reveal className="glass relative overflow-hidden rounded-[2rem] p-8 sm:p-12">
+          <div aria-hidden className="absolute -right-20 -top-28 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
+          <div aria-hidden className="absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl" />
+
+          <div className="relative flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                Start a conversation
               </p>
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.045em] text-fg sm:text-5xl">
+                Let&apos;s build something useful.
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-7 text-muted-fg">
+                Open to interesting work, collaborations and speaking opportunities.
+                The fastest way to reach me is email — I usually reply within a couple of days.
+              </p>
+              <p className="mt-4 text-sm font-medium text-fg">{site.author.email}</p>
             </div>
 
-            <div className="flex shrink-0 flex-col items-start gap-3">
-              <Button href={`mailto:${site.author.email}`}>Email me</Button>
-              <Button href={site.author.resume} variant="secondary">
-                Download résumé
-              </Button>
+            <div className="flex shrink-0 flex-wrap items-center gap-3 lg:max-w-xs lg:justify-end">
+              <Button href={`mailto:${site.author.email}`}>Email me <span aria-hidden>↗</span></Button>
+              <Button href={site.author.resume} variant="secondary">Download résumé</Button>
               <button
                 type="button"
                 onClick={copyEmail}
                 aria-live="polite"
-                className="text-xs text-gray-600 transition-colors hover:text-blue-600"
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium text-muted-fg transition-colors hover:bg-white/8 hover:text-accent"
               >
-                {copied ? "Copied to clipboard" : site.author.email}
+                {copied ? "Copied to clipboard" : "Copy email address"}
               </button>
             </div>
           </div>

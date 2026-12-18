@@ -27,20 +27,20 @@ export function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <header className="relative overflow-hidden pb-10 pt-14 sm:pt-16">
+    <header className="relative pb-10 pt-12 sm:pt-16">
       <Container
         wide
         className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
       >
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        <div className="max-w-3xl">
+          <p className="glass-subtle inline-flex rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
             {eyebrow}
           </p>
-          <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-fg sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-4 text-base leading-7 text-muted-fg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-muted-fg sm:text-lg sm:leading-8">
               {description}
             </p>
           )}

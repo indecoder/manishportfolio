@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -98,7 +99,7 @@ export default async function ProjectPage({ params }: Props) {
             </span>
           </div>
 
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.05em] text-fg sm:text-5xl">
             {meta.title}
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-fg">
@@ -123,6 +124,21 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
 
+        {meta.cover && (
+          <div className="glass mb-10 rounded-[2rem] p-2">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[1.6rem]">
+              <Image
+                src={meta.cover}
+                alt={meta.coverAlt ?? meta.title}
+                fill
+                priority
+                sizes="(min-width: 1024px) 960px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        )}
+
         {meta.highlights.length > 0 && (
           <section aria-labelledby="highlights" className="mb-10">
             <h2
@@ -135,7 +151,7 @@ export default async function ProjectPage({ params }: Props) {
               {meta.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="rounded-xl border border-line bg-card px-4 py-3 text-sm leading-6"
+                  className="glass-subtle rounded-2xl px-4 py-3 text-sm leading-6"
                 >
                   <span className="mr-2 text-accent" aria-hidden="true">
                     ▸

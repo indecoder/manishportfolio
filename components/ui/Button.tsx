@@ -6,20 +6,20 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  /** Solid blue — the single primary action on any screen. */
+  /** The single high-emphasis action in a region. */
   primary:
-    "bg-blue-600 text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/25",
-  /** True outline: white fill, thin gray border. */
+    "bg-accent-button text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] hover:bg-[#147de5] hover:shadow-[0_12px_28px_-10px_rgba(0,113,227,0.75)]",
+  /** Frosted, quiet, and readable over every part of the ambient canvas. */
   secondary:
-    "border border-gray-300 bg-white text-gray-900 hover:border-gray-400 hover:bg-gray-50",
-  ghost: "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
+    "glass-subtle text-fg hover:border-white/30 hover:bg-white/10",
+  ghost: "text-muted-fg hover:bg-white/10 hover:text-fg",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-3.5 py-2 text-sm",
+  sm: "px-4 py-2 text-sm",
   md: "px-5 py-2.5 text-sm",
 };
 

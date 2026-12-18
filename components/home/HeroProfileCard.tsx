@@ -4,9 +4,8 @@ import { site } from "@/lib/site";
 /**
  * Floating profile card for the hero's right column.
  *
- * A rounded white card holding the avatar placeholder, the author's name and
- * location, plus two chips that overlap the card edges so the composition
- * reads as layered rather than a flat box.
+ * A layered frosted profile composition with an inset image, subtle rim
+ * lighting, author details, and two floating specialty chips.
  *
  * Purely static markup: the depth on this route comes from the single fixed
  * global background layer mounted once in app/layout.tsx, so nothing here
@@ -14,43 +13,40 @@ import { site } from "@/lib/site";
  */
 export function HeroProfileCard() {
   return (
-    <figure className="relative mx-auto w-full max-w-sm">
-      <div className="glass relative overflow-hidden rounded-3xl p-3">
-        <Image
-          src={site.author.avatar}
-          alt={site.author.avatarAlt}
-          width={512}
-          height={512}
-          priority
-          className="h-auto w-full rounded-2xl"
-        />
+    <figure className="relative mx-auto w-full max-w-[25rem] lg:mr-4">
+      <div aria-hidden className="absolute -inset-3 -z-10 rounded-[3rem] bg-white/12 blur-2xl sm:-inset-6" />
+      <div aria-hidden className="absolute -right-2 -top-4 -z-10 h-28 w-28 rounded-full border border-white/12 bg-white/8 sm:-right-7 sm:-top-7" />
 
-        <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-4">
+      <div className="glass relative rounded-[2rem] p-3 shadow-[0_32px_80px_-36px_rgba(30,64,175,0.42)]">
+        <div className="relative overflow-hidden rounded-[1.55rem]">
+          <Image
+            src={site.author.avatar}
+            alt={site.author.avatarAlt}
+            width={512}
+            height={512}
+            priority
+            className="aspect-square h-auto w-full object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 rounded-[1.55rem] ring-1 ring-inset ring-white/20" />
+        </div>
+
+        <figcaption className="flex items-center justify-between gap-3 px-2.5 pb-2 pt-5">
           <div>
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-[15px] font-semibold tracking-[-0.02em] text-fg">
               {site.author.name}
             </p>
-            <p className="text-xs text-gray-600">{site.author.location}</p>
+            <p className="mt-0.5 text-xs text-muted-fg">{site.author.location}</p>
           </div>
-          <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-medium text-blue-700">
-            9+ yrs
+          <span className="glass-subtle shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium text-muted-fg">
+            9+ years
           </span>
         </figcaption>
       </div>
 
-      {/* Floating chips - glass, sans (not mono), and inset from the edges so
-          nothing is clipped. aria-hidden because both repeat facts already
-          stated in the left column. */}
-      <span
-        aria-hidden
-        className="glass absolute left-4 top-10 rounded-full px-3 py-1.5 text-xs font-medium text-gray-700"
-      >
+      <span aria-hidden className="glass-strong absolute left-5 top-5 rounded-full px-3.5 py-2 text-xs font-medium text-muted-fg shadow-lg">
         React · TypeScript
       </span>
-      <span
-        aria-hidden
-        className="glass absolute bottom-20 right-4 rounded-full px-3 py-1.5 text-xs font-medium text-gray-700"
-      >
+      <span aria-hidden className="glass-strong absolute bottom-24 right-5 rounded-full px-3.5 py-2 text-xs font-medium text-muted-fg shadow-lg">
         MCP · AI automation
       </span>
     </figure>

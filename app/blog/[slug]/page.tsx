@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <article>
         <header className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.05em] text-fg sm:text-5xl">
             {meta.title}
           </h1>
           <div className="mt-3">
@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="rounded-xl border border-line p-4 transition-colors hover:border-accent/50 hover:bg-muted"
+                className="glass-subtle glass-hover rounded-2xl p-5 transition-colors hover:bg-white/8"
               >
                 <span className="font-mono text-xs text-muted-fg">
                   ← Older post
@@ -142,7 +142,7 @@ export default async function BlogPostPage({ params }: Props) {
             {next && (
               <Link
                 href={`/blog/${next.slug}`}
-                className="rounded-xl border border-line p-4 text-right transition-colors hover:border-accent/50 hover:bg-muted"
+                className="glass-subtle glass-hover rounded-2xl p-5 text-right transition-colors hover:bg-white/8"
               >
                 <span className="font-mono text-xs text-muted-fg">
                   Newer post →

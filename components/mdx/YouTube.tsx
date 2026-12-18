@@ -17,7 +17,7 @@ export function YouTube({ id, title = "YouTube video", start }: YouTubeProps) {
 
   return (
     <figure className="my-8">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-line bg-muted">
+      <div className="glass-subtle relative aspect-video w-full overflow-hidden rounded-2xl">
         <iframe
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`}

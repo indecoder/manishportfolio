@@ -1,33 +1,25 @@
 @import "tailwindcss";
 
 /* ================================================================== */
-/*  Design tokens — this site is LIGHT MODE ONLY.                      */
-/*                                                                    */
-/*  Every value below is the exact colour the design calls for, so a    */
-/*  component can use either the semantic utility (`text-fg`) or the    */
-/*  raw Tailwind palette class (`text-gray-900`) and get the identical  */
-/*  result. The tokens exist for the MDX/prose components, which were   */
-/*  written against the semantic names.                                 */
+/*  Design tokens — this site is DARK MODE ONLY.                       */
+/*  Semantic colours are shared by utilities, MDX, and glass recipes.  */
 /* ================================================================== */
 :root {
-  --bg: #ffffff; /* bg-white        */
-  --fg: #111827; /* text-gray-900   */
-  --muted: #f9fafb; /* bg-gray-50      */
-  --muted-fg: #4b5563; /* text-gray-600   */
-  --line: #e5e7eb; /* border-gray-200 */
-  --accent: #2563eb; /* bg-blue-600     */
+  --bg: #08090d;
+  --fg: #f5f5f7;
+  --muted: #151820;
+  --muted-fg: #a4abb8;
+  --line: #303541;
+  --accent: #6ea8fe;
+  --accent-button: #0071e3;
   --accent-fg: #ffffff;
-  --card: #ffffff;
-  --shadow: 15 23 42; /* slate-900 rgb, for alpha shadows */
+  --card: #11141b;
+  --shadow: 0 0 0;
 
-  /* Sticky-header height — the SINGLE source of truth for header geometry.
-     Referenced by Header.tsx (`h-(--header-h)`), by the Lenis anchor offset
-     in SmoothScroll.tsx (read at runtime via getComputedStyle), and by
-     --scroll-mt below. Change it here and all three follow. */
-  --header-h: 64px;
-  /* Anchor landing clearance for MDX heading permalinks and the skip link:
-     header height + 32px of air. Used as `scroll-mt-(--scroll-mt)`. */
-  --scroll-mt: 6rem;
+  /* The capsule has 12–16px of space above it. SmoothScroll adds another
+     24px to this value when calculating anchor offsets. */
+  --header-h: 60px;
+  --scroll-mt: 7rem;
 }
 
 /* Expose the palette as Tailwind v4 theme tokens: bg-bg, text-fg, border-line… */
@@ -38,6 +30,7 @@
   --color-muted-fg: var(--muted-fg);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-button: var(--accent-button);
   --color-accent-fg: var(--accent-fg);
   --color-card: var(--card);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
@@ -48,6 +41,7 @@
 
 @layer base {
   html {
+    background-color: var(--bg);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -58,9 +52,9 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* Ambient orbs bleed past the content column; never let them scroll the
-       page sideways. */
     overflow-x: hidden;
+    /* Establishes a reliable stack: ambient canvas 0, content 10, chrome 50. */
+    isolation: isolate;
   }
 
   ::selection {
@@ -71,7 +65,6 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   img,
@@ -125,7 +118,7 @@ html.lenis body {
 /* Reading-progress hairline under the sticky header (ScrollProgress). */
 .scroll-progress {
   height: 2px;
-  width: 100%;
+  width: auto;
   transform-origin: 0 50%;
   background-image: linear-gradient(
     90deg,
@@ -223,66 +216,43 @@ h3:hover .heading-anchor,
 @layer components {
   .global-bg {
     position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh; /* mobile: ignore the URL-bar resize jump */
+    inset: 0;
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    /* Opaque white base first: the layer must never let the canvas show
-       through as a different colour while blobs animate. */
-    background-color: #ffffff;
+    background-color: #08090d;
     background-image:
-      radial-gradient(
-        60rem 40rem at 12% -10%,
-        rgba(191, 219, 254, 0.55),
-        transparent 65%
-      ),
-      radial-gradient(
-        50rem 38rem at 92% 8%,
-        rgba(221, 214, 254, 0.45),
-        transparent 60%
-      ),
-      linear-gradient(180deg, #ffffff 0%, #f8faff 45%, #fbf8ff 100%);
+      radial-gradient(62rem 42rem at 8% -10%, rgba(110, 168, 254, 0.14), transparent 68%),
+      radial-gradient(54rem 40rem at 94% 4%, rgba(160, 103, 255, 0.12), transparent 66%),
+      radial-gradient(48rem 34rem at 52% 100%, rgba(34, 197, 94, 0.08), transparent 70%),
+      linear-gradient(180deg, #0b0d13 0%, #08090d 48%, #090b0f 100%);
   }
 
-  /* Moving mesh gradient. Only `background-position` animates here, so it
-     never collides with the transform-based parallax on the wrapper. */
+  /* Static mesh: keeping background-position fixed avoids a full-viewport
+     repaint on every animation frame. All ambient movement lives on blobs. */
   .global-bg-mesh {
     position: absolute;
-    inset: -20%;
+    inset: -18%;
     background-image:
-      radial-gradient(closest-side, rgba(147, 197, 253, 0.35), transparent),
-      radial-gradient(closest-side, rgba(196, 181, 253, 0.3), transparent),
-      radial-gradient(closest-side, rgba(165, 180, 252, 0.28), transparent);
-    background-size:
-      55% 55%,
-      45% 45%,
-      50% 50%;
-    background-position:
-      8% 12%,
-      88% 22%,
-      42% 88%;
+      radial-gradient(closest-side, rgba(110, 168, 254, 0.12), transparent),
+      radial-gradient(closest-side, rgba(160, 103, 255, 0.1), transparent),
+      radial-gradient(closest-side, rgba(34, 197, 94, 0.06), transparent);
+    background-size: 55% 55%, 45% 45%, 50% 50%;
+    background-position: 8% 12%, 88% 22%, 42% 88%;
     background-repeat: no-repeat;
-    filter: blur(60px);
-    animation: bg-mesh-shift 32s ease-in-out infinite alternate;
+    filter: blur(48px);
+    transform: translateZ(0);
   }
 
-  /* Scroll-parallax wrapper. GSAP writes `yPercent` here; the blobs inside
-     keep their own keyframe transforms. `inset: -15%` gives the drift room
-     to move without ever exposing an edge. */
   .global-bg-parallax {
     position: absolute;
     inset: -15%;
-    will-change: transform;
   }
 
   .global-bg-blob {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(90px);
+    filter: blur(72px);
     will-change: transform;
   }
 
@@ -291,8 +261,8 @@ h3:hover .heading-anchor,
     left: -6%;
     width: 34rem;
     height: 34rem;
-    background: rgba(147, 197, 253, 0.45);
-    animation: bg-drift-a 26s ease-in-out infinite alternate;
+    background: rgba(110, 168, 254, 0.14);
+    animation: bg-drift-a 28s ease-in-out infinite alternate;
   }
 
   .global-bg-blob--purple {
@@ -300,8 +270,8 @@ h3:hover .heading-anchor,
     right: -10%;
     width: 38rem;
     height: 38rem;
-    background: rgba(216, 180, 254, 0.35);
-    animation: bg-drift-b 34s ease-in-out infinite alternate;
+    background: rgba(160, 103, 255, 0.12);
+    animation: bg-drift-b 36s ease-in-out infinite alternate;
   }
 
   .global-bg-blob--indigo {
@@ -309,43 +279,77 @@ h3:hover .heading-anchor,
     left: 32%;
     width: 28rem;
     height: 28rem;
-    background: rgba(165, 180, 252, 0.4);
-    animation: bg-drift-c 30s ease-in-out infinite alternate;
+    background: rgba(34, 197, 94, 0.08);
+    animation: bg-drift-c 32s ease-in-out infinite alternate;
   }
 
-  /* Glassmorphism: translucent white + backdrop blur, so the animated
-     background shows through cards as the page scrolls past them. Declared in
-     the components layer so utilities (`hover:bg-white/85`, `border-gray-300`)
-     still win on hover. */
-  .glass {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+  /* Three dark material levels share a subtle rim and soft shadow. The
+     strongest material is reserved for navigation and menus. */
+  .glass,
+  .glass-strong,
+  .glass-subtle {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-clip: padding-box;
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    backdrop-filter: blur(24px) saturate(130%);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 16px 40px -20px rgba(15, 23, 42, 0.18);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 1px 2px rgba(0, 0, 0, 0.4),
+      0 20px 50px -28px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.03)
+    );
+  }
+
+  .glass-strong {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.06)
+    );
+    -webkit-backdrop-filter: blur(30px) saturate(130%);
+    backdrop-filter: blur(30px) saturate(130%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 2px 5px rgba(0, 0, 0, 0.4),
+      0 20px 45px -24px rgba(0, 0, 0, 0.45);
+  }
+
+  .glass-subtle {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    -webkit-backdrop-filter: blur(16px) saturate(110%);
+    backdrop-filter: blur(16px) saturate(110%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 24px -18px rgba(0, 0, 0, 0.45);
+  }
+
+  .glass-hover {
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .glass-hover:focus-within {
+    border-color: color-mix(in oklab, var(--accent) 36%, white);
   }
 }
 
-@keyframes bg-mesh-shift {
-  0% {
-    background-position:
-      8% 12%,
-      88% 22%,
-      42% 88%;
-  }
-  50% {
-    background-position:
-      22% 30%,
-      70% 44%,
-      56% 66%;
-  }
-  100% {
-    background-position:
-      14% 48%,
-      82% 62%,
-      34% 78%;
+@media (hover: hover) {
+  .glass-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 3px 6px rgba(0, 0, 0, 0.4),
+      0 26px 55px -26px rgba(0, 0, 0, 0.5);
   }
 }
 
@@ -376,19 +380,38 @@ h3:hover .heading-anchor,
   }
 }
 
-/* Ambient motion off, background stays as still art. */
+/* Ambient motion off on phones and for reduced motion: the background remains
+   as still art, with a smaller blur radius on resource-constrained devices. */
+@media (max-width: 767px) {
+  .global-bg-blob {
+    animation: none;
+    filter: blur(48px);
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .global-bg-mesh,
   .global-bg-blob {
     animation: none;
   }
 }
 
-/* No backdrop-filter support: fall back to near-opaque white so text contrast
-   never depends on a filter that is not there. */
+/* Text contrast never depends on backdrop-filter support. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: rgba(255, 255, 255, 0.96);
+  .glass,
+  .glass-strong,
+  .glass-subtle {
+    background: rgba(17, 20, 27, 0.96);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong,
+  .glass-subtle {
+    background: rgba(17, 20, 27, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
