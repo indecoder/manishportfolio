@@ -255,7 +255,7 @@ export default function AboutPage() {
           {EXPERIENCE.map((job) => (
             <li
               key={`${job.company}-${job.period}`}
-              className="border-b border-white/60 pb-6 last:border-b-0 last:pb-0"
+              className="border-b border-white/12 pb-6 last:border-b-0 last:pb-0"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-semibold">
@@ -387,7 +387,7 @@ export default function AboutPage() {
         <a
           href={site.author.resume}
           download
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] transition-[background-color,box-shadow] hover:bg-[#087ce8]"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-button px-5 py-2.5 text-sm font-medium text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] transition-[background-color,box-shadow] hover:bg-[#147de5]"
         >
           Download résumé
         </a>

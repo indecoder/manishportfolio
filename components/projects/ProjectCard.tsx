@@ -7,11 +7,11 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 
 const ARTWORK: Record<string, string> = {
-  "portfolio-blog-platform": "from-blue-100/90 via-indigo-50/80 to-violet-100/80",
-  "jain-university-lms": "from-cyan-100/90 via-sky-50/80 to-blue-100/75",
-  "askhr-hr-chatbot": "from-violet-100/90 via-fuchsia-50/75 to-rose-100/70",
-  "kortex-power-platform": "from-emerald-100/85 via-teal-50/80 to-cyan-100/75",
-  "very-group-checkout": "from-amber-100/85 via-orange-50/80 to-rose-100/70",
+  "portfolio-blog-platform": "from-blue-900/20 via-indigo-900/20 to-violet-900/20",
+  "jain-university-lms": "from-cyan-900/20 via-sky-900/20 to-blue-900/20",
+  "askhr-hr-chatbot": "from-violet-900/20 via-fuchsia-900/20 to-rose-900/20",
+  "kortex-power-platform": "from-emerald-900/20 via-teal-900/20 to-cyan-900/20",
+  "very-group-checkout": "from-amber-900/20 via-orange-900/20 to-rose-900/20",
 };
 
 function projectInitials(slug: string): string {
@@ -42,7 +42,7 @@ export function ProjectCard({
     >
       <div
         className={cn(
-          "relative mb-5 shrink-0 overflow-hidden rounded-[1.3rem] border border-white/60 bg-gradient-to-br shadow-inner",
+          "relative mb-5 shrink-0 overflow-hidden rounded-[1.3rem] border border-white/12 bg-gradient-to-br shadow-inner",
           ARTWORK[project.slug] ?? "from-slate-100 via-blue-50 to-indigo-100/70",
           emphasis ? "min-h-60 sm:min-h-72 lg:min-h-80 lg:grow" : "aspect-[16/7]",
         )}
@@ -57,12 +57,12 @@ export function ProjectCard({
           />
         ) : (
           <div aria-hidden className="absolute inset-0">
-            <div className="absolute -right-10 -top-16 h-52 w-52 rounded-full border border-white/70 bg-white/20" />
-            <div className="absolute -right-2 -top-8 h-32 w-32 rounded-full border border-white/60" />
-            <span className="absolute bottom-4 left-5 text-6xl font-semibold tracking-[-0.075em] text-slate-800/75 sm:text-7xl">
+            <div className="absolute -right-10 -top-16 h-52 w-52 rounded-full border border-white/12 bg-white/6" />
+            <div className="absolute -right-2 -top-8 h-32 w-32 rounded-full border border-white/12" />
+            <span className="absolute bottom-4 left-5 text-6xl font-semibold tracking-[-0.075em] text-slate-300/80 sm:text-7xl">
               {projectInitials(project.slug)}
             </span>
-            <span className="glass-subtle absolute right-4 top-4 max-w-[70%] truncate rounded-full px-3 py-1.5 text-[11px] font-medium text-gray-700">
+            <span className="glass-subtle absolute right-4 top-4 max-w-[70%] truncate rounded-full px-3 py-1.5 text-[11px] font-medium text-muted-fg">
               {project.stack[0] ?? "Case study"}
             </span>
           </div>

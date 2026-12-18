@@ -66,7 +66,7 @@ export function Header() {
             <span className="hidden min-[380px]:inline">{site.author.name}</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-white/45 bg-white/30 p-1 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-white/12 bg-white/6 p-1 md:flex">
             {site.nav.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -77,8 +77,8 @@ export function Header() {
                   className={cn(
                     "inline-flex min-h-10 items-center rounded-full px-4 text-sm transition-[background-color,color,box-shadow] duration-200",
                     active
-                      ? "bg-white/85 font-medium text-fg shadow-[0_2px_10px_rgba(15,23,42,0.07)]"
-                      : "text-muted-fg hover:bg-white/50 hover:text-fg",
+                      ? "bg-white/12 font-medium text-fg shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
+                      : "text-muted-fg hover:bg-white/12 hover:text-fg",
                   )}
                 >
                   {item.label}
@@ -94,7 +94,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="glass-subtle inline-flex h-11 w-11 items-center justify-center rounded-full text-gray-600 transition-[background-color,color] hover:bg-white/75 hover:text-fg md:hidden"
+            className="glass-subtle inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-fg transition-[background-color,color] hover:bg-white/10 hover:text-fg md:hidden"
           >
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -121,8 +121,8 @@ export function Header() {
                   className={cn(
                     "flex min-h-12 items-center justify-between rounded-2xl px-4 text-sm transition-[background-color,color]",
                     active
-                      ? "bg-white/80 font-medium text-fg shadow-sm"
-                      : "text-muted-fg hover:bg-white/55 hover:text-fg",
+                      ? "bg-white/10 font-medium text-fg shadow-sm"
+                      : "text-muted-fg hover:bg-white/10 hover:text-fg",
                   )}
                 >
                   {item.label}

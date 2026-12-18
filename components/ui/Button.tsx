@@ -11,11 +11,11 @@ const base =
 const variants: Record<Variant, string> = {
   /** The single high-emphasis action in a region. */
   primary:
-    "bg-accent text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] hover:bg-[#087ce8] hover:shadow-[0_12px_28px_-10px_rgba(0,113,227,0.75)]",
+    "bg-accent-button text-accent-fg shadow-[0_8px_24px_-10px_rgba(0,113,227,0.8)] hover:bg-[#147de5] hover:shadow-[0_12px_28px_-10px_rgba(0,113,227,0.75)]",
   /** Frosted, quiet, and readable over every part of the ambient canvas. */
   secondary:
-    "glass-subtle text-fg hover:border-white/90 hover:bg-white/75",
-  ghost: "text-muted-fg hover:bg-white/55 hover:text-fg",
+    "glass-subtle text-fg hover:border-white/30 hover:bg-white/10",
+  ghost: "text-muted-fg hover:bg-white/10 hover:text-fg",
 };
 
 const sizes: Record<Size, string> = {

@@ -36,7 +36,7 @@ export function SocialLinks({
             {...(link.icon === "email" || link.icon === "rss"
               ? {}
               : { target: "_blank", rel: "noopener noreferrer me" })}
-            className="glass-subtle inline-flex h-11 w-11 items-center justify-center rounded-full text-gray-600 transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-white/90 hover:bg-white/75 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            className="glass-subtle inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-fg transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={paths[link.icon]} />

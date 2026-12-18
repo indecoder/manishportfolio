@@ -17,7 +17,7 @@ export function Badge({
   return (
     <Tag
       className={cn(
-        "inline-flex items-center rounded-full border border-white/60 bg-white/45 px-3 py-1 text-xs font-medium tracking-[-0.01em] text-gray-600",
+        "inline-flex items-center rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-medium tracking-[-0.01em] text-muted-fg",
         className,
       )}
     >

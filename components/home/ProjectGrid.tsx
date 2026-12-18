@@ -29,7 +29,7 @@ export function ProjectGrid({ projects }: { projects: ProjectMeta[] }) {
           </div>
           <Link
             href="/projects"
-            className="glass-subtle group inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium text-gray-700 transition-[background-color,color] hover:bg-white/75 hover:text-accent"
+            className="glass-subtle group inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium text-muted-fg transition-[background-color,color] hover:bg-white/8 hover:text-accent"
           >
             See all projects <span aria-hidden className="ml-2 inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
           </Link>

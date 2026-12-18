@@ -25,7 +25,7 @@ export function ShareLinks({ slug, title }: { slug: string; title: string }) {
   }
 
   const linkClass =
-    "glass-subtle inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-fg transition-[background-color,color] hover:bg-white/75 hover:text-fg";
+    "glass-subtle inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-fg transition-[background-color,color] hover:bg-white/8 hover:text-fg";
 
   return (
     <div className="flex flex-wrap items-center gap-2">

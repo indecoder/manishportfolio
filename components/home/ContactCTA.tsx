@@ -43,7 +43,7 @@ export function ContactCTA() {
                 Open to interesting work, collaborations and speaking opportunities.
                 The fastest way to reach me is email — I usually reply within a couple of days.
               </p>
-              <p className="mt-4 text-sm font-medium text-gray-700">{site.author.email}</p>
+              <p className="mt-4 text-sm font-medium text-fg">{site.author.email}</p>
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-3 lg:max-w-xs lg:justify-end">
@@ -53,7 +53,7 @@ export function ContactCTA() {
                 type="button"
                 onClick={copyEmail}
                 aria-live="polite"
-                className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium text-muted-fg transition-colors hover:bg-white/50 hover:text-accent"
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium text-muted-fg transition-colors hover:bg-white/8 hover:text-accent"
               >
                 {copied ? "Copied to clipboard" : "Copy email address"}
               </button>

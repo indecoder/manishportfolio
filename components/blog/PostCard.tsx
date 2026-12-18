@@ -22,7 +22,7 @@ export function PostCard({
           <span className="glass-subtle rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-accent">
             {category ?? "Journal"}
           </span>
-          <span aria-hidden className="glass-subtle flex h-9 w-9 items-center justify-center rounded-full text-sm text-gray-600 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
+          <span aria-hidden className="glass-subtle flex h-9 w-9 items-center justify-center rounded-full text-sm text-muted-fg transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-accent">
             ↗
           </span>
         </div>

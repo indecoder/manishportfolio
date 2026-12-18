@@ -109,7 +109,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  /** Light-only site: one browser-chrome colour, no scheme switching. */
+  /** Dark-only site: one browser-chrome colour, no scheme switching. */
   themeColor: site.themeColor,
 };
 
@@ -117,11 +117,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    /* `colorScheme: light` keeps UA widgets (scrollbars, form controls, the
-       default `color-scheme` canvas) on the light palette. There is no dark
+    /* `colorScheme: dark` keeps UA widgets (scrollbars, form controls, the
+       default `color-scheme` canvas) on the dark palette. There is no light
        theme on this site, so nothing needs to be decided before first paint
        and no `suppressHydrationWarning` is required. */
-    <html lang={site.locale} style={{ colorScheme: "light" }}>
+    <html lang={site.locale} style={{ colorScheme: "dark" }}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased`}
       >

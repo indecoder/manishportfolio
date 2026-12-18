@@ -23,8 +23,8 @@ export function Hero() {
       <Container wide>
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.82fr)] lg:gap-16 xl:gap-24">
           <div>
-            <p className="glass-subtle inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-gray-700">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10" />
+            <p className="glass-subtle inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-fg">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
               {site.author.availability}
             </p>
 
@@ -39,7 +39,7 @@ export function Hero() {
               </span>
             </p>
 
-            <p className="mt-6 max-w-xl text-base leading-7 text-gray-700 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-xl text-base leading-7 text-muted-fg sm:text-lg sm:leading-8">
               {site.author.heroLead}
             </p>
             <p className="mt-3 max-w-xl text-sm leading-6 text-muted-fg sm:text-base sm:leading-7">

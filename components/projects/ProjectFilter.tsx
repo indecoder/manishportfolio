@@ -39,8 +39,8 @@ export function ProjectFilter({ projects }: Props) {
           aria-pressed={active === null}
           className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-xs font-medium transition-[background-color,color,box-shadow] ${
             active === null
-              ? "bg-white/85 text-fg shadow-sm"
-              : "text-muted-fg hover:bg-white/50 hover:text-fg"
+              ? "bg-white/10 text-fg shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
+              : "text-muted-fg hover:bg-white/8 hover:text-fg"
           }`}
         >
           All <span className="ml-1 opacity-60">{projects.length}</span>
@@ -54,8 +54,8 @@ export function ProjectFilter({ projects }: Props) {
             aria-pressed={active === tag}
             className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-xs font-medium transition-[background-color,color,box-shadow] ${
               active === tag
-                ? "bg-white/85 text-fg shadow-sm"
-                : "text-muted-fg hover:bg-white/50 hover:text-fg"
+                ? "bg-white/10 text-fg shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
+                : "text-muted-fg hover:bg-white/8 hover:text-fg"
             }`}
           >
             {tag} <span className="ml-1 opacity-60">{count}</span>

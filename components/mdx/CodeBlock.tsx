@@ -3,10 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 /**
  * Renders the <pre> produced by `rehype-pretty-code`.
  *
- * `lib/mdx.ts` passes ONE theme (`github-light`) to rehype-pretty-code, so
- * Shiki emits token colours as inline styles — no custom properties, no
- * `.dark` swap. This site is light-mode only; globals.css only has to
- * neutralise the <pre> box, which it does under `pre[data-language]`.
+ * `lib/mdx.ts` passes ONE theme (`github-dark`) to rehype-pretty-code, so
+ * Shiki emits token colours as inline styles — no custom properties or theme
+ * swap. globals.css only has to neutralise the <pre> box, which it does under `pre[data-language]`.
  *
  * Intentionally a Server Component: keeping the MDX tree free of client
  * components guarantees the runtime MDX evaluation stays RSC-safe.

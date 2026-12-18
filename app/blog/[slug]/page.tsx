@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="glass-subtle glass-hover rounded-2xl p-5 transition-colors hover:bg-white/65"
+                className="glass-subtle glass-hover rounded-2xl p-5 transition-colors hover:bg-white/8"
               >
                 <span className="font-mono text-xs text-muted-fg">
                   ← Older post
@@ -142,7 +142,7 @@ export default async function BlogPostPage({ params }: Props) {
             {next && (
               <Link
                 href={`/blog/${next.slug}`}
-                className="glass-subtle glass-hover rounded-2xl p-5 text-right transition-colors hover:bg-white/65"
+                className="glass-subtle glass-hover rounded-2xl p-5 text-right transition-colors hover:bg-white/8"
               >
                 <span className="font-mono text-xs text-muted-fg">
                   Newer post →

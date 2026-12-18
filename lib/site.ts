@@ -30,7 +30,7 @@ export const site = {
   /** Language code for <html lang>. */
   locale: "en",
   /** Used by manifest.json / browser chrome. */
-  themeColor: "#ffffff",
+  themeColor: "#08090d",
 
   author: {
     name: "Manish Kumar",

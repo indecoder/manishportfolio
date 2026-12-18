@@ -24,11 +24,11 @@ export function Footer() {
           <div className="max-w-sm space-y-4">
             <Link
               href="/"
-              className="inline-block text-xl font-semibold tracking-tight text-gray-900 transition-colors hover:text-blue-600"
+              className="inline-block text-xl font-semibold tracking-tight text-fg transition-colors hover:text-accent"
             >
               {site.author.name}
             </Link>
-            <p className="text-sm leading-6 text-gray-600">
+            <p className="text-sm leading-6 text-muted-fg">
               {site.author.role} in {site.author.location}. Writing about
               front-end architecture, TypeScript and AI-assisted development.
             </p>
@@ -42,7 +42,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-sm text-gray-600 transition-colors hover:text-gray-900"
+                      className="text-sm text-muted-fg transition-colors hover:text-fg"
                     >
                       {item.label}
                     </Link>
@@ -57,21 +57,21 @@ export function Footer() {
       <Container wide className="pb-8">
         <div aria-hidden className="hairline mb-6 h-px w-full opacity-50" />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted-fg">
             © {year} {site.author.name}. Built with Next.js + MDX, statically
             exported and served by Firebase Hosting.
           </p>
           {/* Plain anchors: rss.xml and sitemap.xml are static files, not App
               Router routes. Using <Link> here makes the client router prefetch
               a non-existent RSC payload and log a 404. */}
-          <p className="font-mono text-xs text-gray-600">
+          <p className="font-mono text-xs text-muted-fg">
             <a href="/rss.xml" className="transition-colors hover:text-gray-900">
               RSS
             </a>
             {" · "}
             <a
               href="/sitemap.xml"
-              className="transition-colors hover:text-gray-900"
+              className="transition-colors hover:text-fg"
             >
               Sitemap
             </a>

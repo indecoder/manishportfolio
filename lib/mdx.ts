@@ -105,9 +105,9 @@ const evaluateOptions = {
     [
       rehypePrettyCode,
       {
-        // Light-only site: one Shiki theme, so token colours arrive as inline
-        // styles and globals.css needs no `.dark` variable swap.
-        theme: "github-light",
+        // Dark-only site: one Shiki theme, so token colours arrive as inline
+        // styles and globals.css needs no variable swap.
+        theme: "github-dark",
         keepBackground: false,
         defaultLanguage: "text",
       },

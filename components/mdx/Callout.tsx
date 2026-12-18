@@ -12,39 +12,39 @@ export type CalloutType =
 
 const styles: Record<CalloutType, { box: string; label: string; emoji: string }> = {
   note: {
-    box: "border-sky-200 bg-sky-50",
-    label: "text-sky-700",
+    box: "border-sky-500/30 bg-sky-900/30",
+    label: "text-sky-400",
     emoji: "ℹ️",
   },
   tip: {
-    box: "border-emerald-200 bg-emerald-50",
-    label: "text-emerald-700",
+    box: "border-emerald-500/30 bg-emerald-900/30",
+    label: "text-emerald-400",
     emoji: "💡",
   },
   warning: {
-    box: "border-amber-200 bg-amber-50",
-    label: "text-amber-700",
+    box: "border-amber-500/30 bg-amber-900/30",
+    label: "text-amber-400",
     emoji: "⚠️",
   },
   danger: {
-    box: "border-red-200 bg-red-50",
-    label: "text-red-700",
+    box: "border-red-500/30 bg-red-900/30",
+    label: "text-red-400",
     emoji: "⛔",
   },
   // Aliases, so `type="info"` / `"success"` / `"warn"` read naturally in MDX.
   info: {
-    box: "border-sky-200 bg-sky-50",
-    label: "text-sky-700",
+    box: "border-sky-500/30 bg-sky-900/30",
+    label: "text-sky-400",
     emoji: "ℹ️",
   },
   success: {
-    box: "border-emerald-200 bg-emerald-50",
-    label: "text-emerald-700",
+    box: "border-emerald-500/30 bg-emerald-900/30",
+    label: "text-emerald-400",
     emoji: "✅",
   },
   warn: {
-    box: "border-amber-200 bg-amber-50",
-    label: "text-amber-700",
+    box: "border-amber-500/30 bg-amber-900/30",
+    label: "text-amber-400",
     emoji: "⚠️",
   },
 };
