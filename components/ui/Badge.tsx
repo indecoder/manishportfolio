@@ -2,11 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Small pill used for tags, stack items and status labels.
- *
- * Outline style by default (white fill, thin gray border) so pills read as
- * quiet metadata next to a card title. Pass a className to invert to the
- * light-blue "category" treatment used on post cards.
+ * Quiet glass metadata pill used for tags, stack items and status labels.
+ * Semantic colour and spacing can still be refined with `className`.
  */
 export function Badge({
   children,
@@ -20,7 +17,7 @@ export function Badge({
   return (
     <Tag
       className={cn(
-        "inline-flex items-center rounded-full border border-gray-200 bg-white px-2.5 py-0.5 font-mono text-xs text-gray-600",
+        "inline-flex items-center rounded-full border border-white/60 bg-white/45 px-3 py-1 text-xs font-medium tracking-[-0.01em] text-gray-600",
         className,
       )}
     >

@@ -19,78 +19,63 @@ import { HeroProfileCard } from "@/components/home/HeroProfileCard";
  */
 export function Hero() {
   return (
-    <section className="relative py-20 sm:py-24 lg:py-32">
-      {/* The hero owns its Container - app/page.tsx renders <Hero /> outside the
-          page wrapper - so this grid must never sit flush to the viewport edge.
-          No `overflow-hidden` here: the global background is fixed, and clipping
-          would cut the profile card's floating chips. */}
+    <section className="relative pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
       <Container wide>
-      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-        <div>
-          {/* Availability: the first thing a recruiter should see. */}
-          <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-white/70 px-3 py-1 text-xs font-medium text-blue-700 backdrop-blur-sm">
-            {/* Static dot + soft ring: reads as "live" without an infinite
-                `animate-ping`, which ignores prefers-reduced-motion. */}
-            <span
-              aria-hidden
-              className="h-2 w-2 rounded-full bg-blue-600 ring-4 ring-blue-600/15"
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.18fr)_minmax(320px,0.82fr)] lg:gap-16 xl:gap-24">
+          <div>
+            <p className="glass-subtle inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-gray-700">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10" />
+              {site.author.availability}
+            </p>
+
+            <h1 className="mt-7 text-[clamp(2.85rem,6vw,4.65rem)] font-semibold leading-[0.98] tracking-[-0.058em] text-fg">
+              <span className="block">Hi, I&apos;m</span>
+              <span className="block text-balance">{site.author.name}.</span>
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-balance text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.18] tracking-[-0.038em]">
+              <span className="bg-gradient-to-br from-[#0071e3] via-[#5266d9] to-[#7c3aed] bg-clip-text text-transparent">
+                I take React, TypeScript and AI platforms from idea to production.
+              </span>
+            </p>
+
+            <p className="mt-6 max-w-xl text-base leading-7 text-gray-700 sm:text-lg sm:leading-8">
+              {site.author.heroLead}
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-fg sm:text-base sm:leading-7">
+              {site.author.heroSupport}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button href="/projects">
+                View selected work <span aria-hidden>→</span>
+              </Button>
+              <Button href={site.author.resume} variant="secondary">
+                Download résumé <span aria-hidden>↓</span>
+              </Button>
+            </div>
+
+            <dl className="glass-subtle mt-9 grid max-w-lg grid-cols-3 divide-x divide-white/70 rounded-[1.5rem] p-2">
+              {site.author.stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse px-3 py-3 sm:px-5">
+                  <dt className="mt-1 text-[11px] leading-4 text-muted-fg sm:text-xs">
+                    {stat.label}
+                  </dt>
+                  <dd className="text-2xl font-semibold tracking-[-0.045em] text-fg sm:text-3xl">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <SocialLinks
+              links={site.socialLinks.filter((link) => link.icon !== "rss")}
+              className="mt-5 flex flex-wrap items-center gap-2"
             />
-            {site.author.availability}
-          </p>
-
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-[3rem] lg:leading-[1.12]">
-            <span className="block text-balance">
-              Hi, I&apos;m {site.author.name}.
-            </span>
-            {/* The claim sits one tier below the name instead of competing with
-                it at the same 3rem weight. */}
-            <span className="mt-3 block text-balance text-[0.68em] font-semibold leading-snug text-blue-600">
-              I take React, TypeScript and AI platforms from idea to production.
-            </span>
-          </h1>
-
-          {/* Subheadline: the role, stated plainly. */}
-          <p className="mt-6 max-w-xl text-lg leading-8 text-gray-700">
-            {site.author.heroLead}
-          </p>
-
-          {/* Bio: the employers that back the headline up. */}
-          <p className="mt-4 max-w-xl text-base leading-7 text-gray-600">
-            {site.author.heroSupport}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="/projects">View selected work</Button>
-            <Button href={site.author.resume} variant="secondary">
-              Download résumé
-            </Button>
           </div>
 
-          {/* Proof points. `flex-col-reverse` puts the number on top while
-              keeping <dt> before <dd> in the DOM. */}
-          <dl className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-gray-200 pt-6">
-            {site.author.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse">
-                <dt className="mt-1 text-xs leading-5 text-gray-600">
-                  {stat.label}
-                </dt>
-                <dd className="text-2xl font-bold tracking-tight text-gray-900">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* RSS stays out of the hero - it lives in the footer colophon. */}
-          <SocialLinks
-            links={site.socialLinks.filter((link) => link.icon !== "rss")}
-            className="mt-6 flex flex-wrap items-center gap-2"
-          />
+          <HeroProfileCard />
         </div>
-
-        {/* Right column: the floating profile card. */}
-        <HeroProfileCard />
-      </div>
       </Container>
     </section>
   );

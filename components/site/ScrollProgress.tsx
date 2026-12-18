@@ -43,7 +43,7 @@ export function ScrollProgress() {
     <div
       ref={ref}
       aria-hidden
-      className="scroll-progress absolute inset-x-0 bottom-0 h-px origin-left scale-x-0"
+      className="scroll-progress absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 rounded-full"
     />
   );
 }

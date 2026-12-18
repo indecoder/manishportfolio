@@ -69,7 +69,7 @@ export function Callout({ type = "note", title, children }: CalloutProps) {
   return (
     <aside
       className={cn(
-        "my-6 rounded-xl border p-4 text-sm [&>p]:my-2 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0",
+        "glass-subtle my-6 rounded-2xl p-5 text-sm [&>p]:my-2 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0",
         style.box,
       )}
     >

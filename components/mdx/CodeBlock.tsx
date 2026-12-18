@@ -16,9 +16,9 @@ export function CodeBlock({ children, ...props }: ComponentProps<"pre">) {
   const language = typeof data["data-language"] === "string" ? data["data-language"] : null;
 
   return (
-    <div className="relative my-6 overflow-hidden rounded-xl border border-line bg-muted">
+    <div className="glass-subtle relative my-6 overflow-hidden rounded-2xl">
       {language && (
-        <span className="absolute right-3 top-2 z-10 select-none rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-fg">
+        <span className="glass-subtle absolute right-3 top-2 z-10 select-none rounded-md px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-fg">
           {language}
         </span>
       )}

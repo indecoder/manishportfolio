@@ -32,15 +32,15 @@ export function ProjectFilter({ projects }: Props) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="glass-subtle flex max-w-full flex-wrap items-center gap-1 rounded-[1.4rem] p-1.5">
         <button
           type="button"
           onClick={() => setActive(null)}
           aria-pressed={active === null}
-          className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+          className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-xs font-medium transition-[background-color,color,box-shadow] ${
             active === null
-              ? "border-accent/60 bg-accent/10 text-accent"
-              : "border-line text-muted-fg hover:border-accent/40 hover:text-accent"
+              ? "bg-white/85 text-fg shadow-sm"
+              : "text-muted-fg hover:bg-white/50 hover:text-fg"
           }`}
         >
           All <span className="ml-1 opacity-60">{projects.length}</span>
@@ -52,10 +52,10 @@ export function ProjectFilter({ projects }: Props) {
             type="button"
             onClick={() => setActive(tag === active ? null : tag)}
             aria-pressed={active === tag}
-            className={`rounded-full border px-3 py-1 text-xs transition-colors ${
+            className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-xs font-medium transition-[background-color,color,box-shadow] ${
               active === tag
-                ? "border-accent/60 bg-accent/10 text-accent"
-                : "border-line text-muted-fg hover:border-accent/40 hover:text-accent"
+                ? "bg-white/85 text-fg shadow-sm"
+                : "text-muted-fg hover:bg-white/50 hover:text-fg"
             }`}
           >
             {tag} <span className="ml-1 opacity-60">{count}</span>

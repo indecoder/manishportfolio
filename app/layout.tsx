@@ -123,7 +123,7 @@ export default function RootLayout({
        and no `suppressHydrationWarning` is required. */
     <html lang={site.locale} style={{ colorScheme: "light" }}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-dvh flex-col bg-white font-sans text-gray-900 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-dvh flex-col bg-bg font-sans text-fg antialiased`}
       >
         {/* Lenis smooth scrolling, driven by the GSAP ticker. Renders nothing. */}
         <SmoothScroll />
@@ -145,7 +145,7 @@ export default function RootLayout({
         {!isProduction && (
           <div
             role="status"
-            className="bg-accent px-4 py-1 text-center text-xs font-semibold tracking-wide text-accent-fg"
+            className="relative z-10 bg-accent px-4 py-1 text-center text-xs font-semibold tracking-wide text-accent-fg"
           >
             {stageLabel} environment — content and links here are not live
           </div>
@@ -153,7 +153,7 @@ export default function RootLayout({
 
         <Header />
 
-        <main id="main" className="flex-1">
+        <main id="main" className="relative z-10 flex-1">
           {children}
         </main>
 

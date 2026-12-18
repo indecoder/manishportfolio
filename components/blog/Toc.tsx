@@ -10,7 +10,7 @@ export function Toc({ entries }: { entries: TocEntry[] }) {
   if (entries.length === 0) return null;
 
   return (
-    <nav aria-label="Table of contents" className="rounded-xl border border-line bg-muted/50 p-4">
+    <nav aria-label="Table of contents" className="glass-subtle rounded-2xl p-5">
       <p className="mb-2 font-mono text-xs uppercase tracking-wide text-muted-fg">
         On this page
       </p>

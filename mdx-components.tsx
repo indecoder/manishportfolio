@@ -50,7 +50,7 @@ function Anchor({ children, href, ...props }: ComponentProps<"a">) {
 function Blockquote({ children, ...props }: ComponentProps<"blockquote">) {
   return (
     <blockquote
-      className="my-6 border-l-4 border-accent/60 bg-muted py-1 pl-4 pr-3 text-lg italic text-muted-fg [&>p]:my-2"
+      className="glass-subtle my-6 border-l-4 border-accent/60 py-2 pl-5 pr-4 text-lg italic text-muted-fg [&>p]:my-2"
       {...props}
     >
       {children as ReactNode}
@@ -60,7 +60,7 @@ function Blockquote({ children, ...props }: ComponentProps<"blockquote">) {
 
 function Table({ children, ...props }: ComponentProps<"table">) {
   return (
-    <div className="my-6 w-full overflow-x-auto rounded-xl border border-line">
+    <div className="glass-subtle my-6 w-full overflow-x-auto rounded-2xl">
       <table className="w-full border-collapse text-sm" {...props}>
         {children as ReactNode}
       </table>

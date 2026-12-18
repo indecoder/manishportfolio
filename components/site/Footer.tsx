@@ -16,7 +16,7 @@ export function Footer() {
   const columns = [site.footerNav.slice(0, half), site.footerNav.slice(half)];
 
   return (
-    <footer className="relative mt-24">
+    <footer className="relative z-10 mt-20">
       <div aria-hidden className="hairline h-px w-full" />
 
       <Container wide className="py-14">

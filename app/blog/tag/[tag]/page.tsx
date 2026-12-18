@@ -65,7 +65,7 @@ export default async function TagPage({ params }: Props) {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
           {posts.length} {posts.length === 1 ? "post" : "posts"}
         </p>
-        <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.05em] text-fg sm:text-5xl">
           Posts tagged <span className="text-accent">#{tag}</span>
         </h1>
       </header>

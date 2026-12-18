@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  *
  * Wrap a section's content in `<RevealGroup>` and mark the children you want
  * animated with `data-reveal`. Each marked element fades up
- * (`y: 30 -> 0`, `opacity: 0 -> 1`) with `power3.out`, staggered 0.1s apart -
+ * (`y: 20 -> 0`, `opacity: 0 -> 1`) with `power3.out`, staggered 0.08s apart -
  * which is how the project and post grids cascade in.
  *
  * Why a wrapper element carries the animation instead of the card itself:
@@ -33,7 +33,7 @@ type RevealGroupProps = {
   className?: string;
   /** Rendered element. Defaults to a plain `div`. */
   as?: ElementType;
-  /** Seconds between siblings. Spec value for card grids: 0.1. */
+  /** Seconds between siblings. Default: 0.08. */
   stagger?: number;
 };
 
